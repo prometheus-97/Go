@@ -11,7 +11,7 @@ import (
 // Go's compiler always checks for running the main function as the entrypoint
 func main() {
 	fmt.Println("Hello World")
-	// go run filename -> compiling and execution of the code, here the compiler creates a temporaru executable file in the ram
+	// go run filename -> compiling and execution of the code, here the compiler creates a temporaru executable file in a temporary folder on the disk
 	// go build filename -> coverting the code into a persistent executable file
 
 	// runtime -> The Go runtime handles the execution of our program, memory allocation and garbage collection
@@ -28,7 +28,7 @@ func main() {
 	// import -> integrates external libraries in our source code, if all packages and library is included in our program then the executable binary would be bloated with many things which are not needed for our program
 	// so we import those functions which are needed for our code the go compiler and linker only include those import which are needed for our program this concept is known as tree shaking
 
-	resp, err := h.Get("hhtps://jsonplaceholder.typicode.com/posts/1")
+	resp, err := h.Get("https://jsonplaceholder.typicode.com/posts/1")
 	if err != nil {
 		fmt.Println("Error: ", err)
 		return
