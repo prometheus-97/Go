@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 )
 
@@ -13,33 +14,22 @@ func secondLargest(nums []int) (int, bool) {
 	if len(nums) == 0 {
 		return 0, false
 	}
-	largest := nums[0]
-	largest2 := -100
+	largest, previousLargest := -100, -100
 
-	for _, v := range nums {
+	for i, v := range nums {
 		if v >= largest {
+			if i != 0 && largest != v {
+				previousLargest = largest
+			}
 			largest = v
+		} else {
+			previousLargest = max(previousLargest, v)
 		}
 	}
-
-	for _, v := range nums {
-		if v >= largest2 && v < largest {
-			largest2 = v
-		}
+	if previousLargest == -100 {
+		return 0, false
 	}
-	count := 0
-	for _, v := range nums {
-		if v == largest2 {
-			count++
-		}
-	}
-
-	isDuplicate := count == 1
-	if largest2 == -100 {
-		largest2 = 0
-	}
-
-	return largest2, isDuplicate
+	return previousLargest, true
 }
 
 func topWords(sentence string) ([]string, map[string]int, string) {
@@ -72,6 +62,25 @@ func topWords(sentence string) ([]string, map[string]int, string) {
 	}
 
 	return order, mpp, strMax
+}
+
+func sortString(s string) string {
+	r := []rune(s)
+	slices.Sort(r)
+	return string(r)
+}
+
+func groupAnagrams(words []string) [][]string {
+	mpp := make(map[string][]string)
+	for _, v := range words {
+		str := sortString(v)
+		mpp[str] = append(mpp[str], v)
+	}
+	s1 := make([][]string, 0)
+	for _, v := range mpp {
+		s1 = append(s1, v)
+	}
+	return s1
 }
 
 func main() {
@@ -110,4 +119,9 @@ func main() {
 	fmt.Println(secondLargest([]int{1, 2, 3, 4}))   // 3 true
 	fmt.Println(secondLargest([]int{4, 3, 2, 1}))   // 3 true
 	fmt.Println(secondLargest([]int{0, 5}))         // 0 true
+
+	fmt.Println(groupAnagrams([]string{"eat", "tea", "tan", "ate", "nat", "bat"})) // [[eat tea ate] [tan nat] [bat]]
+	fmt.Println(groupAnagrams([]string{"abc", "cab", "abcc"}))                     // [[abc cab] [abcc]]
+	fmt.Println(groupAnagrams([]string{"a", "b", "a"}))                            // [[a a] [b]]
+	fmt.Println(groupAnagrams([]string{}))                                         // []
 }
